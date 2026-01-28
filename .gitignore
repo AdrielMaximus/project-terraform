@@ -1,0 +1,21 @@
+.env
+.env.*
+# Terraform state
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Terraform working directory (plugins, providers, modules baixados)
+.terraform/
+.terraform.lock.hcl
+
+# Variables / secrets
+*.tfvars
+*.tfvars.json
+.env
+.env.*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store

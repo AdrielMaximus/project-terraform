@@ -1,0 +1,157 @@
+# 🚀 Projeto Terraform – AWS ALB + EC2 + VPC
+
+Este projeto demonstra a criação de uma infraestrutura completa na AWS utilizando **Terraform**, com foco em boas práticas de redes, balanceamento de carga e computação.
+
+É um projeto ideal para **portfólio DevOps / Cloud**, mostrando domínio de conceitos fundamentais de AWS e Infrastructure as Code (IaC).
+
+---
+
+## 🧱 Arquitetura Criada
+
+```
+Internet
+   ↓
+Application Load Balancer (HTTP :80)
+   ↓
+Target Group
+   ↓
+EC2 (Nginx)
+   ↓
+EBS Volume
+```
+
+A infraestrutura é distribuída em **duas Availability Zones**, garantindo preparo para alta disponibilidade no nível de rede.
+
+---
+
+## 🛠️ Recursos Provisionados
+
+### 🌐 Rede
+
+* VPC dedicada (`10.0.0.0/16`)
+* 2 Subnets públicas em AZs diferentes
+* Internet Gateway
+* Route Table com saída para a internet
+
+### ⚖️ Balanceamento de Carga
+
+* Application Load Balancer (ALB) público
+* Listener HTTP na porta 80
+* Target Group HTTP
+* Health Check configurado
+
+### 🖥️ Computação
+
+* EC2 Amazon Linux / Ubuntu
+* Nginx instalado automaticamente via `user_data`
+* Security Group restritivo (acesso apenas via ALB)
+
+### 💾 Storage
+
+* EBS Volume adicional anexado à EC2
+
+---
+
+## 🔐 Segurança
+
+### Security Groups
+
+**ALB Security Group**
+
+* Entrada: HTTP (80) de qualquer origem
+* Saída: liberada
+
+**EC2 Security Group**
+
+* Entrada: HTTP (80) **somente do ALB**
+* Saída: liberada
+
+---
+
+## 📂 Estrutura do Projeto
+
+```
+.
+├── main.tf
+├── variables.tf (opcional)
+├── outputs.tf
+└── README.md
+```
+
+> Todo o código está concentrado em um único arquivo para fins didáticos.
+
+---
+
+## ▶️ Como Executar
+
+### Pré-requisitos
+
+* AWS CLI configurado (`aws configure`)
+* Terraform >= 1.x
+* Conta AWS válida
+
+### Passos
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+Após o `apply`, o Terraform exibirá o **DNS público do ALB**.
+
+Acesse no navegador:
+
+```
+http://<dns-do-alb>
+```
+
+Você deverá ver a página padrão do **Nginx**.
+
+---
+
+## 📤 Output
+
+O projeto expõe automaticamente:
+
+* DNS público do Application Load Balancer
+
+Exemplo:
+
+```
+alb_dns_name = test-lb-tf-xxxx.us-east-1.elb.amazonaws.com
+```
+
+---
+
+## 🎯 Objetivo do Projeto
+
+Este projeto foi criado com os seguintes objetivos:
+
+* Demonstrar domínio de Terraform
+* Aplicar conceitos reais de AWS
+* Simular arquitetura usada em ambientes produtivos
+* Servir como projeto de portfólio DevOps / Cloud
+
+---
+
+## 🚧 Possíveis Evoluções
+
+* HTTPS com ACM
+* Auto Scaling Group
+* Subnets privadas + NAT Gateway
+* Modularização do Terraform
+* CI/CD (GitHub Actions)
+
+---
+
+## 👤 Autor
+
+**Adriel Maximus**
+Projeto desenvolvido para estudo e portfólio em Cloud Computing e DevOps.
+
+---
+
+## 📜 Licença
+
+Uso livre para fins educacionais e de estudo.
